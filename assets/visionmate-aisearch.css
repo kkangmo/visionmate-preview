@@ -35,6 +35,19 @@
 #vm-aisearch-root .as-btn.ghost { background: transparent; border: 1px solid var(--as-line); color: var(--as-text); }
 
 /* sections */
+#vm-aisearch-root .as-section-lead { max-width: 820px; margin-top: 24px; color: #c9d1de; font-size: 18px; line-height: 1.8; word-break: keep-all; }
+#vm-aisearch-root .as-subtitle { margin-top: 48px; font-size: 24px; }
+#vm-aisearch-root .as-cafe-process { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 28px; padding-left: 24px; margin-top: 24px; }
+#vm-aisearch-root .as-cafe-process li { padding: 12px 8px; color: #d8e6f5; line-height: 1.6; }
+#vm-aisearch-root .as-report { margin: 32px 0 24px; padding: 28px; background: #101e31; border-left: 3px solid #57bdff; border-radius: 0 12px 12px 0; }
+#vm-aisearch-root .as-report h3 { font-size: 22px; margin-bottom: 12px; }
+#vm-aisearch-root .as-report p { color: #c9d1de; line-height: 1.8; }
+#vm-aisearch-root :is(#press-marketing, #cafe-marketing, #solo-marketing) { scroll-margin-top: 90px; }
+#vm-aisearch-root :is(#press-marketing, #solo-marketing) .as-actions { margin-top: 32px; }
+@media(max-width: 700px) {
+  #vm-aisearch-root .as-cafe-process { grid-template-columns: 1fr; gap: 0; }
+  #vm-aisearch-root .as-section-lead { font-size: 16px; }
+}
 #vm-aisearch-root .as-sec { padding: 120px 0; border-bottom: 1px solid var(--as-line); }
 #vm-aisearch-root .as-split { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: start; }
 #vm-aisearch-root .as-copy { display: grid; gap: 18px; padding-top: 34px; }

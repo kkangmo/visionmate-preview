@@ -19,6 +19,109 @@
 #vm-a2 .manifesto{min-height:96vh;display:flex;align-items:center;background:url("./section-bg-a2.webp") 78% center/cover no-repeat}
 #vm-a2 .manifesto::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 32%,rgba(5,8,15,.5) 66%,rgba(5,8,15,.15)),linear-gradient(0deg,var(--bg),transparent 28%)}
 #vm-a2 .manifesto .wrap{position:relative;display:grid;gap:32px;width:100%}
+.public-site.home-route .pin-hero-copy.has-home-showcase h1 { font-size: clamp(32px, 4.6vw, 64px); line-height: 1.18; letter-spacing: -.045em; }
+.public-site.home-route .pin-hero-copy.has-home-showcase .pin-desc { max-width: 540px; min-height: 3.5em; font-size: 17px; line-height: 1.7; color: #dae5f1; word-break: keep-all; }
+#vm-a2 .home-picker { padding: clamp(48px, 7vw, 88px) 0; background: #0b1523; scroll-margin-top: 90px; }
+#vm-a2 .home-picker h2 { font-size: clamp(28px, 3.5vw, 48px); line-height: 1.2; }
+#vm-a2 .picker-intro { margin: 16px 0 28px; color: #b9c9dc; line-height: 1.7; }
+#vm-a2 .picker-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+#vm-a2 .picker-options button { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 80px; border: 1px solid #42566f; padding: 20px; border-radius: 12px; background: #142238; color: #edf5ff; font: inherit; font-size: 19px; font-weight: 650; cursor: pointer; text-align: left; transition: background .2s, border-color .2s; }
+#vm-a2 .picker-options button:is(:hover, [aria-pressed="true"]) { background: #213e65; border-color: #7cc8ff; }
+#vm-a2 .picker-options button:active { background: #31527e; }
+#vm-a2 .picker-options button:focus-visible, #vm-a2 .offer-actions a:focus-visible { outline: 2px solid #b5deff; outline-offset: 4px; }
+#vm-a2 .offer-result { margin-top: 24px; padding: clamp(20px, 3vw, 36px); border-left: 3px solid #67baff; background: #142238; }
+#vm-a2 .offer-result h3 { font-size: clamp(22px, 2.3vw, 30px); }
+#vm-a2 .offer-result p { margin-top: 14px; max-width: 820px; color: #dae5f1; line-height: 1.75; word-break: keep-all; }
+#vm-a2 .offer-result .offer-scope { color: #9dc4ed; font-size: 14px; }
+#vm-a2 .offer-actions { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; margin-top: 24px; }
+#vm-a2 .offer-example { color: #d5eaff; text-underline-offset: 5px; line-height: 1.6; }
+@media(max-width: 700px) {
+  #vm-a2 .picker-options { grid-template-columns: 1fr; gap: 10px; }
+  #vm-a2 .picker-options button { min-height: 64px; font-size: 17px; }
+  .public-site.home-route .pin-hero-copy.has-home-showcase .pin-desc { font-size: 15px; }
+  .pin-hero-copy.has-home-showcase .home-showcase-link { font-size: 13px; padding-inline: 15px; }
+}
+:is(.public-site, #vm-polish).home-route .pin-hero-copy.has-home-showcase .hero-eyebrow {
+  color: #e5f1ff;
+  font-size: clamp(12px, 1.2vw, 15px);
+  letter-spacing: .015em;
+  line-height: 1.55;
+  word-break: keep-all;
+}
+.pin-hero-copy.has-home-showcase .hero-actions > .text-button { display: none; }
+.pin-hero-copy.has-home-showcase .hero-actions > .primary-button:not(.home-showcase-link) {
+  background: #081525d9;
+  box-shadow: none;
+  border: 1px solid #b4d8ff62;
+}
+.pin-hero-copy.has-home-showcase .hero-actions > .primary-button:not(.home-showcase-link):hover {
+  background: #172e4b;
+}
+.home-showcase-link:focus-visible, #vm-a2 .showcase-card:focus-visible {
+  outline: 2px solid #b5deff;
+  outline-offset: 5px;
+}
+#vm-a2 .home-showcase {
+  padding: clamp(58px, 8vw, 110px) 0;
+  scroll-margin-top: 76px;
+  border-block: 1px solid #233245;
+  background: radial-gradient(ellipse at 50% 0%, #102038, #080e19 73%);
+}
+#vm-a2 .showcase-heading h2 {
+  font-size: clamp(30px, 4vw, 58px);
+  line-height: 1.12;
+}
+#vm-a2 .showcase-heading p {
+  margin-top: 14px;
+  color: #bacadd;
+  line-height: 1.65;
+  word-break: keep-all;
+}
+#vm-a2 .showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 24px);
+  margin-top: clamp(24px, 4vw, 42px);
+}
+#vm-a2 .showcase-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #34475f;
+  border-radius: 18px;
+  background: #101b2b;
+  color: #f1f6ff;
+  text-decoration: none;
+  transition: border-color .25s, background-color .25s, transform .18s;
+}
+#vm-a2 .showcase-image { overflow: hidden; background: #182438; aspect-ratio: 16 / 9; }
+#vm-a2 .showcase-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+#vm-a2 .showcase-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  padding: clamp(18px, 2.1vw, 28px);
+}
+#vm-a2 .showcase-body h3 { font-size: clamp(20px, 2vw, 28px); line-height: 1.2; }
+#vm-a2 .showcase-body p { color: #bbcadd; font-size: 15px; line-height: 1.65; word-break: keep-all; }
+#vm-a2 .showcase-action { margin-top: auto; padding-top: 14px; color: #a9d5ff; font-size: 14px; font-weight: 700; }
+#vm-a2 .showcase-action > [aria-hidden] { display: inline-block; margin-left: 5px; transition: transform .25s; }
+#vm-a2 .showcase-card:is(:hover, :focus-visible) { border-color: #78baff; background: #162741; }
+#vm-a2 .showcase-card:is(:hover, :focus-visible) .showcase-action > [aria-hidden] { transform: translate(3px, -3px); }
+#vm-a2 .showcase-card:active { transform: scale(.985); }
+#vm-a2 .showcase-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 1020px) {
+  #vm-a2 .showcase-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  #vm-a2 .showcase-grid { grid-template-columns: minmax(0, 1fr); }
+  .pin-hero-copy.has-home-showcase .hero-actions { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #vm-a2 .showcase-card, #vm-a2 .showcase-action > [aria-hidden] { transition: none; }
+  #vm-a2 .showcase-card:active, #vm-a2 .showcase-card:is(:hover, :focus-visible) .showcase-action > [aria-hidden] { transform: none; }
+}
 #vm-a2 .ax{display:grid;grid-template-columns:1fr 1.25fr;gap:64px;align-items:center;margin-top:72px}
 #vm-a2 .stage{position:relative;aspect-ratio:1/1;max-height:600px;border:1px solid var(--line);border-radius:24px;background:radial-gradient(60% 60% at 50% 50%,rgba(62,230,212,.08),transparent),var(--panel);overflow:hidden}
 #vm-a2 .stage svg{position:absolute;inset:0;width:100%;height:100%}
