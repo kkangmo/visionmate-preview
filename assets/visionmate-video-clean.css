@@ -1,4 +1,5 @@
 /* Preserve original footage and scroll mapping; remove synthetic texture. */
+.scroll-film-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none}
 .public-site.home-route .pin-journey .pin-grain{display:none}
 .public-site.home-route .pin-journey .scroll-flow-canvas{z-index:0}
 .public-site.home-route .pin-journey .scroll-film-video{z-index:1}
