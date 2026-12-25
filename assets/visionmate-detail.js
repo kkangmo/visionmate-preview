@@ -61,6 +61,32 @@
   addEventListener('popstate', () => setTimeout(toTop, 0));
 })();
 
+/* Product detail: show the real service screen under the hero and end with a way to ask. */
+(() => {
+  const names = { mategift: '메이트기프트', 'mategift-lab': 'MateGift Lab', pungsumate: '풍수메이트', trendmate: '트렌드메이트', diggingmate: '디깅메이트' };
+  let t = 0;
+  function run() {
+    t = 0;
+    const main = document.querySelector('main.product-detail-page');
+    const slug = location.pathname.replace(/\/+$/, '').split('/').pop();
+    if (!main || !names[slug] || main.querySelector(`.vm-shot[data-slug="${slug}"]`)) return;
+    const hero = main.querySelector('.page-hero'), service = hero?.querySelector('a.primary-button');
+    if (!hero || !service) return;
+    main.querySelectorAll('.vm-shot,.vm-ask').forEach((n) => n.remove());
+    const root = new URL(document.baseURI).pathname.replace(/\/$/, '');
+    const shot = document.createElement('div');
+    shot.className = 'vm-shot'; shot.dataset.slug = slug;
+    shot.innerHTML = `<a href="${service.href}" target="_blank" rel="noopener"><img src="${root}/assets/preview-${slug}.jpg" alt="${names[slug]} 실제 화면 (새 탭에서 열기)" width="1200" height="750"></a>`;
+    hero.after(shot);
+    const ask = document.createElement('div');
+    ask.className = 'vm-ask';
+    ask.innerHTML = `<div><p>이런 서비스나 콘텐츠가 필요하다면,<br>만들 범위부터 함께 정합니다.</p><a class="mk-button" href="${root}/contact">상담하기 <span aria-hidden="true">↗</span></a></div>`;
+    main.append(ask);
+  }
+  new MutationObserver(() => { if (!t) t = setTimeout(run, 40); }).observe(document.body, { childList: true, subtree: true });
+  run();
+})();
+
 /* QRPLACE detail: why-section, example mockup gallery with use notes, extra hero buttons (only on /products/qrplace). */
 (() => {
   const shots = [

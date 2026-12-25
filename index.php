@@ -40,6 +40,7 @@ foreach ($labels as $key => $label) {
     }
 }
 $organization = ['@type'=>'Organization', '@id'=>$origin . '/#organization', 'name'=>'비전메이트', 'alternateName'=>'VisionMate', 'url'=>$origin . '/', 'logo'=>$origin . '/assets/visionmate-logo.png'];
+if (isset($company['representative_name'])) { $organization['founder'] = ['@type'=>'Person', 'name'=>$company['representative_name']]; }
 if (isset($company['legal_name'])) { $organization['legalName'] = $company['legal_name']; }
 if (isset($company['company_phone'])) { $organization['telephone'] = $company['company_phone']; }
 if (isset($company['company_email'])) { $organization['email'] = $company['company_email']; }
@@ -69,6 +70,8 @@ if ($found && $slug === 'ai-search') {
     $graph[] = ['@type'=>'Service', 'name'=>'마케팅 서비스', 'serviceType'=>'3D 공간 촬영 · 온라인 팝업스토어 · 쿠팡 마케팅 상담 · 기사 원고 작성·송출 · 카페마케팅 · 워드프레스 웹매거진 구축·운영', 'description'=>$description, 'url'=>$canonical, 'provider'=>['@id'=>$origin . '/#organization'], 'areaServed'=>'KR'];
 }
 $html = file_get_contents(__DIR__ . '/index.html');
+// A static base lets the browser preload files from nested URLs without 404s.
+$html = preg_replace('~<script>const base=.*?</script>~s', '<base href="/" />', $html, 1);
 $html = preg_replace('~<title>.*?</title>~s', '<title>' . $escape($title) . '</title>', $html);
 $html = preg_replace('~<meta name="description"[^>]*>~', '<meta name="description" content="' . $escape($description) . '" />', $html);
 $html = preg_replace('~<meta name="robots"[^>]*>~', '<meta name="robots" content="' . $robots . '" />', $html);
@@ -108,11 +111,15 @@ ob_start();
 <?php foreach ($data[$group] as $entry): ?><article><h3><a style="color:#99caff" href="/<?= $group ?>/<?= $escape($entry['slug']) ?>"><?= $escape($entry['title'] ?? $entry['name']) ?></a></h3><p><?= $escape($entry['shortDescription'] ?? $entry['description'] ?? $entry['subtitle'] ?? '') ?></p><?php if ($group === 'cases' && !empty($entry['problem'])): ?><p><?= $escape($entry['problem']) ?></p><?php endif; ?></article><?php endforeach; ?></section>
 <?php endforeach; ?>
 <?php elseif ($found && $slug === 'about'): $about = $section('ABOUT_CONTENT'); ?>
-<section><h2><?= $escape($about['visionTitle']) ?></h2><p><?= $escape($about['visionBody']) ?></p>
+<section><h2><?= $escape($about['visionTitle']) ?></h2><p><?= $escape($about['visionBody']) ?></p></section>
+<section><h2><?= $escape($about['workTitle']) ?></h2><?php foreach ($about['work'] as $row): ?><h3><a style="color:#99caff" href="<?= $escape($row[3]) ?>"><?= $escape($row[0]) ?></a></h3><p><?= $escape($row[1]) ?></p><?php endforeach; ?></section>
+<section><h2><?= $escape($about['ownedTitle']) ?></h2><?php foreach ($about['owned'] as $row): ?><h3><a style="color:#99caff" href="<?= $escape($row[3]) ?>"><?= $escape($row[0]) ?></a></h3><p><?= $escape($row[1]) ?></p><?php endforeach; ?></section>
+<section><h2><?= $escape($about['wayTitle']) ?></h2>
 <?php foreach ($about['cards'] as $card): ?><h3><?= $escape($card['title']) ?></h3><p><?= $escape($card['description']) ?></p><?php endforeach; ?></section>
+<section><h2><?= $escape($about['faqTitle']) ?></h2><?php foreach ($about['faq'] as $f): ?><h3><?= $escape($f['question']) ?></h3><p><?= $escape($f['answer']) ?></p><?php endforeach; ?></section>
 <?php elseif ($found && $slug === 'insights'): ?>
-<section><h2>TrendMate 인사이트</h2><p>비전메이트가 운영하는 웹매거진 <a style="color:#99caff" href="https://www.trendmate.co.kr/">TrendMate</a>의 글입니다.</p>
-<?php foreach ($data['insights'] as $post): ?><article><h3><a style="color:#99caff" href="<?= $escape($post['sourceUrl']) ?>"><?= $escape($post['title']) ?></a></h3><p><?= $escape($post['category'] ?? '') ?><?php if (!empty($post['publishedAt'])): ?> · <?= $escape(substr($post['publishedAt'], 0, 10)) ?><?php endif; ?></p><p><?= $escape($post['excerpt']) ?></p></article><?php endforeach; ?></section>
+<section><h2>새 글</h2><p><a style="color:#99caff" href="https://www.trendmate.co.kr/">트렌드메이트</a>와 <a style="color:#99caff" href="https://mag.diggingmate.com/">디깅매거진</a>에 발행한 글입니다.</p>
+<?php foreach ($data['insights'] as $post): ?><article><h3><a style="color:#99caff" href="<?= $escape($post['sourceUrl']) ?>"><?= $escape($post['title']) ?></a></h3><p><?= $escape($post['source'] ?? $post['category'] ?? '') ?><?php if (!empty($post['publishedAt'])): ?> · <?= $escape(substr($post['publishedAt'], 0, 10)) ?><?php endif; ?></p><p><?= $escape($post['excerpt']) ?></p></article><?php endforeach; ?></section>
 <?php elseif ($found && $slug === 'ai-search'): ?>
 <section><h2><a href="/3d-space" style="color:#99caff">3D 공간 촬영</a></h2><p>매장·전시장·홍보관을 360°로 촬영해 링크로 둘러볼 수 있게 만듭니다. 실제 작업: <a href="https://space.diggingmate.com/hansamin/" style="color:#99caff">한삼인 360° 홍보관</a>, <a href="https://my.matterport.com/show/?m=WN32UZ5RDCo" style="color:#99caff">HELLENSTEIN 쇼룸</a>.</p></section>
 <section><h2><a href="/online-popup" style="color:#99caff">온라인 팝업스토어</a></h2><p>브랜드에 맞춘 가상 매장을 만들고, 초대장과 QR로 고객을 초대합니다. 직접 제작한 시안: <a href="https://space.diggingmate.com/formyskin/?v=39" style="color:#99caff">포마이스킨 젤리 가든</a>.</p></section>

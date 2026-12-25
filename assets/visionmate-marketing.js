@@ -1,4 +1,5 @@
-import {renderService} from './visionmate-services.js?v=svc2-20261225';
+import {renderService} from './visionmate-services.js?v=done1-20261225';
+import {renderAbout,renderInsights} from './visionmate-company.js?v=done1-20261225';
 // Shared marketing offer, real owned-service evidence, and inquiry UI.
 const base=new URL(document.baseURI).pathname.replace(/\/$/,'');
 const url=p=>base+p, img=n=>new URL('./'+n,import.meta.url).href;
@@ -74,6 +75,7 @@ function scan(){
  else if(homeRoot){homeRoot.remove();homeRoot=null;document.documentElement.classList.remove('vm-a2-on');}
  const marketing=document.getElementById('vm-aisearch-root');if(marketing&&!marketing.dataset.marketing){marketing.dataset.marketing='true';marketing.classList.add('vm-marketing');marketing.innerHTML=marketingHTML();bind(marketing);applyHash(marketing);}
  const service=document.getElementById('vm-service-root');if(service&&!service.dataset.marketing){service.dataset.marketing='true';renderService(service,bind).catch(()=>{service.innerHTML='<div class="mk-wrap mk-section"><p>내용을 불러오지 못했습니다. 새로고침해 주세요.</p></div>';});}
+ for(const [id,render] of [['vm-about-root',renderAbout],['vm-insights-root',renderInsights]]){const el=document.getElementById(id);if(el&&!el.dataset.marketing){el.dataset.marketing='true';render(el,bind,closing()).catch(()=>{el.innerHTML='<div class="vm-marketing mk-section"><div class="mk-wrap"><p>내용을 불러오지 못했습니다. 새로고침해 주세요.</p></div></div>';});}}
  const portfolio=document.getElementById('mk-portfolio-root');if(portfolio&&!portfolio.dataset.marketing){portfolio.dataset.marketing='true';portfolio.classList.add('vm-marketing');portfolio.innerHTML=works(true).replace('<h2>','<h1>').replace('</h2>','</h1>')+closing();portfolio.style.paddingTop='80px';bind(portfolio);}
  const original=document.querySelector('main.contact-route-page');if(original){if(!contactRoot?.isConnected){original.hidden=true;contactRoot=document.createElement('main');contactRoot.className='vm-marketing mk-contact-page';contactRoot.id='mk-contact';contactRoot.innerHTML=contactHTML();original.before(contactRoot);bind(contactRoot);}}else if(contactRoot){contactRoot.remove();contactRoot=null;}
 }
