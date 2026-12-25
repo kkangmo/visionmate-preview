@@ -57,3 +57,9 @@
 
 .mk-inquiry input,.mk-inquiry textarea,.mk-inquiry select{scroll-margin-block:130px}.vm-marketing .mk-form-next a{text-decoration:underline;color:#bdd9ff}
 @media(prefers-reduced-motion:reduce){.public-site .vm-marketing .mk-button::before{transition:none!important;animation:none!important}}
+
+/* Dec 25: 3D capture and online pop-up services. */
+.mk-offer-body>.mk-case-works{grid-column:1/-1;margin-top:-40px}.vm-marketing .mk-case-works img{object-position:center}
+.mk-detail-nav{flex-wrap:wrap}
+@media(min-width:761px) and (max-width:1300px){.mk-quick p{display:none}.vm-marketing .mk-quick .mk-wrap{justify-content:space-between}.vm-marketing .mk-quick a{padding-inline:10px;gap:8px;font-size:14px}}
+@media(max-width:760px){.mk-offer-body>.mk-case-works{margin-top:0}.vm-marketing .mk-quick a:nth-of-type(odd){border-left:0}}

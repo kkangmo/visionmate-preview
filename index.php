@@ -62,7 +62,7 @@ if ($faqItems) {
     $graph[] = ['@type'=>'FAQPage', 'mainEntity'=>array_map(function ($f) { return ['@type'=>'Question', 'name'=>$f['question'], 'acceptedAnswer'=>['@type'=>'Answer', 'text'=>$f['answer']]]; }, $faqItems)];
 }
 if ($found && $slug === 'ai-search') {
-    $graph[] = ['@type'=>'Service', 'name'=>'마케팅 서비스', 'serviceType'=>'쿠팡 마케팅 상담 · 기사 원고 작성·송출 · 카페마케팅 · 워드프레스 웹매거진 구축·운영', 'description'=>$description, 'url'=>$canonical, 'provider'=>['@id'=>$origin . '/#organization'], 'areaServed'=>'KR'];
+    $graph[] = ['@type'=>'Service', 'name'=>'마케팅 서비스', 'serviceType'=>'3D 공간 촬영 · 온라인 팝업스토어 · 쿠팡 마케팅 상담 · 기사 원고 작성·송출 · 카페마케팅 · 워드프레스 웹매거진 구축·운영', 'description'=>$description, 'url'=>$canonical, 'provider'=>['@id'=>$origin . '/#organization'], 'areaServed'=>'KR'];
 }
 $html = file_get_contents(__DIR__ . '/index.html');
 $html = preg_replace('~<title>.*?</title>~s', '<title>' . $escape($title) . '</title>', $html);
@@ -109,6 +109,8 @@ ob_start();
 <section><h2>TrendMate 인사이트</h2><p>비전메이트가 운영하는 웹매거진 <a style="color:#99caff" href="https://www.trendmate.co.kr/">TrendMate</a>의 글입니다.</p>
 <?php foreach ($data['insights'] as $post): ?><article><h3><a style="color:#99caff" href="<?= $escape($post['sourceUrl']) ?>"><?= $escape($post['title']) ?></a></h3><p><?= $escape($post['category'] ?? '') ?><?php if (!empty($post['publishedAt'])): ?> · <?= $escape(substr($post['publishedAt'], 0, 10)) ?><?php endif; ?></p><p><?= $escape($post['excerpt']) ?></p></article><?php endforeach; ?></section>
 <?php elseif ($found && $slug === 'ai-search'): ?>
+<section><h2>3D 공간 촬영</h2><p>매장·전시장·홍보관을 360°로 촬영해 링크로 둘러볼 수 있게 만듭니다. 실제 작업: <a href="https://space.diggingmate.com/hansamin/" style="color:#99caff">한삼인 360° 홍보관</a>, <a href="https://my.matterport.com/show/?m=WN32UZ5RDCo" style="color:#99caff">HELLENSTEIN 쇼룸</a>.</p></section>
+<section><h2>온라인 팝업스토어</h2><p>브랜드에 맞춘 가상 매장을 만들고, 초대장과 QR로 고객을 초대합니다. 실제 작업: <a href="https://space.diggingmate.com/formyskin/?v=39" style="color:#99caff">포마이스킨 젤리 가든</a>.</p></section>
 <section><h2>쿠팡 마케팅</h2><p>상품의 노출·광고·구매전환 현황을 점검하고 필요한 마케팅 범위를 상담합니다. 실행 담당·작업 범위·광고비와 보고 항목을 협의한 뒤 제안합니다.</p></section>
 <section><h2>기사 작성·송출</h2><p>알릴 자료를 기사 원고로 정리하고, 고객 승인 후 협의한 매체에 송출합니다. 매체·일정·심사·수정 조건은 사전에 정합니다. 게재 링크와 결과를 전달합니다.</p></section>
 <section><h2>카페마케팅</h2><p>관심사에 맞는 카페·커뮤니티를 선정하고 홍보 콘텐츠와 발행 일정을 준비합니다. 게시 허용 조건과 광고 표시를 확인하고, 발행 URL·게시 상태와 합의한 사후관리 내역을 전달합니다.</p></section>

@@ -1,1 +1,1 @@
-import './visionmate-marketing.js?v=brand-story2-20261205';
+import './visionmate-marketing.js?v=space-20261225';
