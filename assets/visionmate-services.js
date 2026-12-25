@@ -1,5 +1,5 @@
 // Stand-alone pages for /3d-space and /online-popup. Copy lives in mock-cms.json > servicePages (shared with index.php).
-import {loadPublicContent} from './visionmate-content.js?v=svc-20261225';
+import {loadPublicContent} from './visionmate-content.js?v=svc2-20261225';
 const base=new URL(document.baseURI).pathname.replace(/\/$/,'');
 const url=p=>base+p, img=n=>new URL('./'+n,import.meta.url).href;
 const esc=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -17,7 +17,7 @@ function html(p,slug){
  <section class="mk-section"><div class="mk-wrap"><h2>${br(p.whenTitle)}</h2><div class="sv-when">${p.when.map(w=>`<article><b>${esc(w[0])}</b><h3>${esc(w[1])}</h3><p>${esc(w[2])}</p></article>`).join('')}</div></div></section>
  <section class="mk-section sv-feature ${p.featureImage[3]>p.featureImage[2]?'is-tall':''}"><div class="mk-wrap"><figure><img src="${img(p.featureImage[0])}" alt="${esc(p.featureImage[1])}" width="${p.featureImage[2]}" height="${p.featureImage[3]}" loading="lazy"></figure><div><h2>${br(p.featureTitle)}</h2><p class="sv-feature-lead">${esc(p.featureLead)}</p><dl>${p.features.map(f=>`<div><dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd></div>`).join('')}</dl><p class="sv-note">${esc(p.featureNote)}</p><a class="mk-link" href="${esc(p.featureLink[1])}" target="_blank" rel="noopener">${esc(p.featureLink[0])} ${arrow}</a></div></div></section>
  <section class="mk-section"><div class="mk-wrap"><h2>이렇게 진행합니다.</h2><ol class="sv-steps">${p.steps.map((s,i)=>`<li><span>${i+1}</span><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></li>`).join('')}</ol></div></section>
- <section class="sv-price"><div class="mk-wrap"><div><h2>제작 비용</h2><strong>${esc(p.price)}</strong><small>${esc(p.priceNote)}</small>${ask(p)}</div><dl><p>견적은 이 세 가지에 따라 달라집니다.</p>${p.priceItems.map(f=>`<div><dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd></div>`).join('')}</dl></div></section>
+ <section class="sv-price"><div class="mk-wrap"><div><h2>${br(p.priceTitle)}</h2>${ask(p)}</div><dl><p>견적은 이 세 가지에 따라 달라집니다.</p>${p.priceItems.map(f=>`<div><dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd></div>`).join('')}</dl></div></section>
  <section class="mk-section mk-faq"><div class="mk-wrap"><h2>상담 전에 많이 확인하는 것</h2><div class="mk-faq-list">${p.faq.map(f=>`<details><summary>${esc(f[0])}<span aria-hidden="true">+</span></summary><p>${esc(f[1])}</p></details>`).join('')}</div>
  <a class="sv-other" href="${url('/'+p.other[0])}"><span><b>${esc(p.other[1])}</b>${esc(p.other[2])}</span><i>${esc(p.other[3])} →</i></a></div></section>
  <section class="mk-section sv-closing"><div class="mk-wrap"><h2>${br(p.closing)}</h2><div><p>${esc(p.closingLead)}</p>${ask(p)}<div class="mk-direct"><a href="tel:07049143588">070-4914-3588</a><a href="mailto:visionmatebiz@gmail.com">visionmatebiz@gmail.com</a></div></div></div></section>`;

@@ -1,4 +1,4 @@
-import {renderService} from './visionmate-services.js?v=svc-20261225';
+import {renderService} from './visionmate-services.js?v=svc2-20261225';
 // Shared marketing offer, real owned-service evidence, and inquiry UI.
 const base=new URL(document.baseURI).pathname.replace(/\/$/,'');
 const url=p=>base+p, img=n=>new URL('./'+n,import.meta.url).href;

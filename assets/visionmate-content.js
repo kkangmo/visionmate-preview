@@ -4,7 +4,7 @@ let insightsPromise;
 
 export function loadPublicContent() {
   if (!contentPromise) {
-    contentPromise = fetch(new URL('../mock-cms.json?v=svc-20261225', import.meta.url))
+    contentPromise = fetch(new URL('../mock-cms.json?v=svc2-20261225', import.meta.url))
       .then(async response => {
         if (!response.ok) throw new Error(`Content unavailable (${response.status})`);
         const payload = await response.json();

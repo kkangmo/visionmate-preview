@@ -128,7 +128,7 @@ ob_start();
 <section><h2><?= $escape($service['whenTitle']) ?></h2><?php foreach ($service['when'] as $row): ?><h3><?= $escape($row[0]) ?> · <?= $escape($row[1]) ?></h3><p><?= $escape($row[2]) ?></p><?php endforeach; ?></section>
 <section><h2><?= $escape($service['featureTitle']) ?></h2><p><?= $escape($service['featureLead']) ?></p><?php foreach ($service['features'] as $row): ?><h3><?= $escape($row[0]) ?></h3><p><?= $escape($row[1]) ?></p><?php endforeach; ?><p><?= $escape($service['featureNote']) ?></p></section>
 <section><h2>이렇게 진행합니다.</h2><ol><?php foreach ($service['steps'] as $row): ?><li><b><?= $escape($row[0]) ?></b> <?= $escape($row[1]) ?></li><?php endforeach; ?></ol></section>
-<section><h2>제작 비용</h2><p><?= $escape($service['price']) ?> (<?= $escape($service['priceNote']) ?>)</p><?php foreach ($service['priceItems'] as $row): ?><h3><?= $escape($row[0]) ?></h3><p><?= $escape($row[1]) ?></p><?php endforeach; ?></section>
+<section><h2><?= $escape($service['priceTitle']) ?></h2><?php foreach ($service['priceItems'] as $row): ?><h3><?= $escape($row[0]) ?></h3><p><?= $escape($row[1]) ?></p><?php endforeach; ?></section>
 <section><h2>상담 전에 많이 확인하는 것</h2><?php foreach ($service['faq'] as $row): ?><h3><?= $escape($row[0]) ?></h3><p><?= $escape($row[1]) ?></p><?php endforeach; ?></section>
 <p><a style="color:#99caff" href="/<?= $escape($service['other'][0]) ?>"><?= $escape($service['other'][3]) ?></a></p>
 <?php elseif ($found && $slug === 'privacy'): ?>
