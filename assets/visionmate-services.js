@@ -1,5 +1,5 @@
 // Stand-alone pages for /3d-space and /online-popup. Copy lives in mock-cms.json > servicePages (shared with index.php).
-import {loadPublicContent} from './visionmate-content.js?v=done1-20261225';
+import {loadPublicContent} from './visionmate-content.js?v=film2-20261225';
 const base=new URL(document.baseURI).pathname.replace(/\/$/,'');
 const url=p=>base+p, img=n=>new URL('./'+n,import.meta.url).href;
 const esc=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));

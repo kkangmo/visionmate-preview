@@ -4,7 +4,7 @@ let insightsPromise;
 
 export function loadPublicContent() {
   if (!contentPromise) {
-    contentPromise = fetch(new URL('../mock-cms.json?v=done1-20261225', import.meta.url))
+    contentPromise = fetch(new URL('../mock-cms.json?v=film2-20261225', import.meta.url))
       .then(async response => {
         if (!response.ok) throw new Error(`Content unavailable (${response.status})`);
         const payload = await response.json();
@@ -13,8 +13,8 @@ export function loadPublicContent() {
         const slowMobile = matchMedia('(max-width: 700px)').matches && connection &&
           (connection.saveData || ['slow-2g', '2g', '3g'].includes(connection.effectiveType) ||
             (connection.downlink > 0 && connection.downlink < 2));
-        if (slowMobile && payload.data.settings.mobile_video_url === '/assets/visionmate-hero-flow-m720-v1.mp4') {
-          payload.data.settings.mobile_video_url = '/assets/visionmate-hero-flow-m540-v1.mp4';
+        if (slowMobile && payload.data.settings.mobile_video_url === '/assets/visionmate-hero-flow-m720-v2.mp4') {
+          payload.data.settings.mobile_video_url = '/assets/visionmate-hero-flow-m540-v2.mp4';
         }
         return payload.data;
       }).catch(error => { contentPromise = null; throw error; });
