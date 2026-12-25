@@ -6,7 +6,7 @@
     "page": {
       "slug": "home",
       "eyebrow": "기사 작성·송출 · 카페마케팅 · 워드프레스 웹매거진",
-      "title": "출시는 다가오는데,\n홍보는 막막하신가요?",
+      "title": "매장을 찍으면,\n온라인에 열립니다.",
       "description": "브랜드·상품·전시·출간 소식. 기사 작성·송출부터 카페 홍보, 웹매거진 운영까지 함께 준비합니다.",
       "primaryCtaLabel": "우리 브랜드 홍보 상담하기",
       "primaryCtaTarget": "/contact",
@@ -19,7 +19,7 @@
       {
         "slug": "home",
         "eyebrow": "기사 작성·송출 · 카페마케팅 · 워드프레스 웹매거진",
-        "title": "출시는 다가오는데,\n홍보는 막막하신가요?",
+        "title": "매장을 찍으면,\n온라인에 열립니다.",
         "description": "브랜드·상품·전시·출간 소식. 기사 작성·송출부터 카페 홍보, 웹매거진 운영까지 함께 준비합니다.",
         "primaryCtaLabel": "우리 브랜드 홍보 상담하기",
         "primaryCtaTarget": "/contact",
@@ -586,8 +586,8 @@
       "social_linkedin_url": "",
       "social_instagram_url": "",
       "social_youtube_url": "",
-      "desktop_video_url": "/assets/visionmate-hero-1440p30-scrub-v3.mp4",
-      "mobile_video_url": "/assets/visionmate-hero-720p30-scrub-v3.mp4",
+      "desktop_video_url": "/assets/visionmate-hero-flow-1080-v1.mp4",
+      "mobile_video_url": "/assets/visionmate-hero-flow-m720-v1.mp4",
       "poster_url": "",
       "scroll_video_enabled": "true",
       "company_seoul_address": "서울시 서초구 잠원동 38-17 유봉빌딩 4층",
