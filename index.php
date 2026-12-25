@@ -122,6 +122,7 @@ ob_start();
 <?php endif; ?>
 <?php if ($company): ?><section aria-label="회사 정보"><h2>회사 정보</h2><dl><?php foreach ($company as $key=>$value): ?><dt><?= $labels[$key] ?></dt><dd><?= $escape($value) ?></dd><?php endforeach; ?></dl></section><?php endif; ?>
 <p><a href="/contact" style="color:#99caff">홍보 상담</a></p>
+<p>비전메이트가 운영하는 웹매거진: <a href="https://mag.diggingmate.com/" style="color:#99caff">디깅매거진</a></p>
 </main></div>
 <?php
 $initialContent = ob_get_clean();
